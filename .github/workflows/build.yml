@@ -2,23 +2,12 @@ name: Build & Release
 
 on:
   push:
-    branches:
-      - "26.*"
+    branches-ignore:
+      - "1.*"
     tags:
       - "v*"
   pull_request:
-    branches:
-      - "26.*"
   workflow_dispatch:
-    inputs:
-      create_release:
-        description: "同時建立 GitHub Release 並上傳 JAR"
-        type: boolean
-        default: false
-      release_tag:
-        description: "Release Tag 名稱（留空則自動使用 v<mod_version>-MC<minecraft_version>）"
-        type: string
-        default: ""
 
 permissions:
   contents: write
@@ -46,9 +35,7 @@ jobs:
           MOD_VER=$(grep -E '^mod_version' gradle.properties | cut -d'=' -f2 | xargs)
           echo "mc_version=${MC_VER}" >> "$GITHUB_OUTPUT"
           echo "mod_version=${MOD_VER}" >> "$GITHUB_OUTPUT"
-          if [ -n "${{ inputs.release_tag }}" ]; then
-            echo "tag=${{ inputs.release_tag }}" >> "$GITHUB_OUTPUT"
-          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
           else
             echo "tag=v${MOD_VER}-MC${MC_VER}" >> "$GITHUB_OUTPUT"
@@ -72,8 +59,8 @@ jobs:
           name: dcintegration-MC${{ steps.meta.outputs.mc_version }}-${{ steps.meta.outputs.mod_version }}
           path: release-jars/*.jar
 
-      - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v') || inputs.create_release == true
+      - name: Create or Update GitHub Release
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
