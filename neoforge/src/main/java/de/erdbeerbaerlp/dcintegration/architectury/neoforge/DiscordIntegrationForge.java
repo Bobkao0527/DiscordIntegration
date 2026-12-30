@@ -9,8 +9,10 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 
 import de.erdbeerbaerlp.dcintegration.architectury.DiscordIntegrationMod;
+import de.erdbeerbaerlp.dcintegration.architectury.command.McCommandDiscord;
 import net.neoforged.fml.event.lifecycle.FMLDedicatedServerSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -38,6 +40,11 @@ public final class DiscordIntegrationForge {
     public void serverSetup(FMLDedicatedServerSetupEvent ev) {
 
     }
+    @SubscribeEvent
+    public void registerCommands(final RegisterCommandsEvent ev) {
+        new McCommandDiscord(ev.getDispatcher());
+    }
+
     @SubscribeEvent
     public void serverStarting(final ServerStartingEvent ev) {
         DiscordIntegrationMod.serverStarting(ev.getServer());

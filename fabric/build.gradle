@@ -53,7 +53,6 @@ dependencies {
 
     include "de.erdbeerbaerlp:dcintegration.common:$rootProject.core_version"
 
-    include(api("me.lucko:fabric-permissions-api:$rootProject.fabric_permissions_api"))
     api include("eu.pb4:placeholder-api:$rootProject.placeholder_api")
 
     //Styled Chat

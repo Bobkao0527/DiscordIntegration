@@ -15,6 +15,7 @@ import de.erdbeerbaerlp.dcintegration.common.util.MessageUtils;
 import de.erdbeerbaerlp.dcintegration.common.util.MinecraftPermission;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.ParseBox;
 import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,8 +38,7 @@ import static de.erdbeerbaerlp.dcintegration.common.DiscordIntegration.INSTANCE;
 public class CommandManagerMixin {
 
     @Inject(method = "performCommand", cancellable = true, at = @At("HEAD"))
-    public void execute(ParseResults<CommandSourceStack> parseResults, String command, CallbackInfo ci) {
-        final CommandSourceStack source = parseResults.getContext().getSource();
+    private static void execute(CommandSourceStack source, ParseBox.Result parseResult, String command, CallbackInfo ci) {
         String name = source.getTextName();
         command = command.replaceFirst(Pattern.quote("/"), "");
         if (DiscordIntegration.INSTANCE != null) {

@@ -87,7 +87,6 @@ public final class DiscordIntegrationMod {
             }
         } catch (InterruptedException | NullPointerException ignored) {
         }
-        new McCommandDiscord(minecraftServer.getCommands().getDispatcher());
     }
 
     public static void serverStarted(MinecraftServer minecraftServer) {
